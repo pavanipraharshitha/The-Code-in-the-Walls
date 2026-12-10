@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Code in the Walls — DSA Survival</title>
+    <meta name="theme-color" content="#050a06">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Topic Select Overlay (Choose DSA Skill Path) -->
+    <div id="topic-select-overlay">
+        <div class="topic-select-window">
+            <div class="start-badge">TACTICAL SURVIVAL SYSTEM</div>
+            <h1>THE CODE IN THE WALLS</h1>
+            <p class="topic-select-sub">Select a <strong>DSA Skill Path</strong> to calibrate your combat terminal.<br>Every note you solve unlocks a new combat power. Clear each level to face harder rivals and harder algorithms.</p>
+            <div id="source-panel">
+                <div class="source-title">QUESTION SOURCE</div>
+                <div class="source-grid">
+                    <button class="source-btn active" data-source="default">DEFAULT QUESTIONS</button>
+                    <button class="source-btn" data-source="sheet">MY PROBLEM SHEET</button>
+                </div>
+                <div id="sheet-upload" class="hidden">
+                    <label class="sheet-file-label">
+                        <input type="file" id="sheet-file" accept=".csv,.pdf,.docx,.pptx,.txt,.md,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain">
+                        <span>&#128194; CHOOSE FILE (CSV · PDF · DOCX · PPTX)</span>
+                    </label>
+                    <div class="sheet-hint">
+                        Each question needs: <code>title</code>, <code>topic</code>, <code>difficulty</code>, <code>question</code><br>
+                        <strong>CSV:</strong> columns in that order, e.g. <code>Two Sum,arrays,medium,"Find two numbers that add to a target."</code><br>
+                        <strong>PDF / DOCX / PPTX / TXT:</strong> four labelled lines per question (or a table with those 4 column headings):<br>
+                        <code>Title: Two Sum</code> <code>Topic: Arrays</code> <code>Difficulty: Medium</code> <code>Question: Find two numbers&hellip;</code><br>
+                        <strong>No labels?</strong> Upload a PDF / DOCX / PPTX / TXT of plain questions (numbered, bulleted or one per paragraph). The game splits them and estimates topic and difficulty itself &mdash; section headings such as "Easy", "Medium", "Hard" or "Arrays" are used when present, and you can review and change the result.<br>
+                        Topics: arrays, strings, searching, sorting, stack_queue, recursion, graphs &nbsp;|&nbsp; Difficulty: easy, medium, hard<br>
+                        Your file is read inside this browser tab &mdash; it is never uploaded anywhere.
+                    </div>
+                    <div id="sheet-status" class="hidden"></div>
+                    <details id="sheet-review" class="hidden">
+                        <summary id="sheet-review-summary">REVIEW DETECTED QUESTIONS</summary>
+                        <div id="sheet-review-list"></div>
+                    </details>
+                </div>
+            </div>
+            <div class="topic-grid">
+                <button class="topic-btn" data-topic="arrays">
+                    <strong>ARRAYS</strong>
+                    <span>Array &amp; hashing challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="strings">
+                    <strong>STRINGS</strong>
+                    <span>String manipulation challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="searching">
+                    <strong>SEARCHING</strong>
+                    <span>Search &amp; binary-search challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="sorting">
+                    <strong>SORTING</strong>
+                    <span>Sorting challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="stack_queue">
+                    <strong>STACK / QUEUE</strong>
+                    <span>Stack &amp; queue challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="recursion">
+                    <strong>RECURSION</strong>
+                    <span>Recursion challenges</span>
+                </button>
+                <button class="topic-btn" data-topic="graphs">
+                    <strong>GRAPHS</strong>
+                    <span>Graph traversal challenges</span>
+                </button>
+            </div>
+            <div id="difficulty-panel" class="hidden">
+                <p class="topic-select-sub">Topic: <strong id="difficulty-topic-label"></strong> — now choose your <strong>DIFFICULTY</strong>.</p>
+                <div class="difficulty-title">DIFFICULTY</div>
+                <div class="difficulty-grid">
+                    <button class="difficulty-btn" data-difficulty="easy">EASY</button>
+                    <button class="difficulty-btn" data-difficulty="medium">MEDIUM</button>
+                    <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+                </div>
+                <div id="difficulty-message" class="hidden"></div>
+                <button id="difficulty-back">&larr; BACK TO TOPICS</button>
+            </div>
+            <p id="offline-status" class="offline-status" data-state="checking">OFFLINE: checking…</p>
+        </div>
+    </div>
+
+    <!-- Shown only if the game's files fail to load (e.g. offline before the first full visit) -->
+    <div id="boot-error" class="hidden">
+        <div class="boot-error-box">
+            <h2>GAME FILES COULD NOT LOAD</h2>
+            <p>Some files are missing. If you are offline, connect once so the game can save itself for offline use, then reload.</p>
+            <button onclick="location.reload()">RELOAD</button>
+        </div>
+    </div>
+
+    <div id="game-container"></div>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <div class="hud-top-bar">
+            <div id="controls-hint">WASD: Move | Click: Look | LEFT CLICK or Q: Shoot (after decoding a note) | E: Read Note | F: Power | 1-5: Switch Power</div>
+            <button id="mute-btn" class="hud-btn">🔊 SOUND: ON</button>
+        </div>
+
+        <div id="objective-tracker">
+            <div id="dsa-path-badge" class="path-badge">DSA PATH: NOT SELECTED</div>
+            <div id="level-badge" class="path-badge">LEVEL 1</div>
+            <div class="obj-title">MISSION OBJECTIVE</div>
+            <div id="objective-title-text">Locate Note 01 in the room.</div>
+            <div id="objective-hint-text">Hint: Search the desk for a physical document.</div>
+        </div>
+
+        <div id="status-bars">
+            <div class="status-row">
+                <span class="status-label">HEALTH</span>
+                <div class="status-bar-track"><div id="health-bar-fill" class="status-bar-fill health-fill"></div></div>
+            </div>
+            <div class="status-row" id="ability-row" style="display:none;">
+                <span class="status-label" id="ability-name-label">POWER</span>
+                <div class="status-bar-track"><div id="ability-cooldown-fill" class="status-bar-fill ability-fill"></div></div>
+            </div>
+            <div id="power-list"></div>
+        </div>
+
+        <div id="scoreboard"></div>
+        <div id="weapon-status" class="locked">BLASTER LOCKED — decode a note to unlock</div>
+        <div id="match-feed"></div>
+        <div id="match-toast" class="hidden"></div>
+        <div id="damage-flash"></div>
+        <div id="crosshair"></div>
+        <div id="hit-marker"></div>
+        <div id="interaction-prompt"></div>
+        <div id="ability-unlocked-banner" class="hidden"></div>
+    </div>
+
+    <!-- Terminal Overlay (DSA Coding Challenge) -->
+    <div id="terminal-overlay" class="hidden">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="terminal-title">PHYSICAL NOTE — DSA TERMINAL INTERFACE</span>
+                <div class="terminal-header-right">
+                    <div class="lang-select-container">
+                        <label for="language-select" class="lang-label">LANG:</label>
+                        <select id="language-select">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python 3</option>
+                            <option value="c">C</option>
+                            <option value="cpp">C++</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+                    <span class="esc-hint">[ESC] Close</span>
+                    <button id="close-terminal">X</button>
+                </div>
+            </div>
+            <div class="terminal-body">
+                <div id="terminal-description"></div>
+                <div class="editor-wrap">
+                    <pre id="terminal-gutter" aria-hidden="true">1</pre>
+                    <textarea id="terminal-editor" spellcheck="false" wrap="off"></textarea>
+                </div>
+                <div id="terminal-output"></div>
+                <button id="run-code">EXECUTE / SOLVE ALGORITHM</button>
+                <button id="mark-solved" class="hidden">&#10004; MARK AS SOLVED</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player death -->
+    <div id="death-overlay" class="hidden">
+        <div class="death-window">
+            <h1>YOU DIED</h1>
+            <p id="death-subtitle"></p>
+            <div class="death-actions">
+                <button id="restart-btn">[ RESTART ]</button>
+                <button id="endgame-btn" class="alt-btn">[ END GAME ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Finale / Mission Victory Modal -->
+    <div id="finale-overlay" class="hidden">
+        <div class="finale-window">
+            <div class="finale-header">
+                <h2 id="finale-title">VICTORY — LAST ONE STANDING</h2>
+            </div>
+            <div class="finale-body">
+                <div class="finale-reveal">
+                    <h3>MATCH WON</h3>
+                    <p>You out-solved, out-fought and outlasted every rival: notes found, algorithms decoded, powers earned, and every other competitor eliminated.</p>
+                    <blockquote class="finale-quote">"DSA MASTERY UNLOCKED: ALGORITHMIC POWER ENGAGED."</blockquote>
+                </div>
+                <div class="finale-actions">
+                    <p id="next-level-note" class="finale-next-note"></p>
+                    <button id="next-level-btn">NEXT LEVEL</button>
+                    <button id="close-finale" class="alt-btn2">REPLAY LEVEL</button>
+                    <button id="finale-menu" class="alt-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./vendor/three.module.min.js",
+                "jszip": "./vendor/jszip.js",
+                "pdfjs-dist/legacy/build/pdf.js": "./vendor/pdf.js",
+                "pdfjs-dist/legacy/build/pdf.worker.js": "./vendor/pdf.worker.js"
+            }
+        }
+    </script>
+    <script type="module" src="js/main.js" onerror="document.getElementById('boot-error').classList.remove('hidden')"></script>
+</body>
+</html>

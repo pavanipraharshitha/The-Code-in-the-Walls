@@ -1,0 +1,18 @@
+{
+  "name": "the-code-in-the-walls",
+  "version": "1.0.0",
+  "description": "A mystery investigation programming game.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "vendor": "node scripts/vendor.mjs",
+    "build:offline": "node scripts/build-precache.mjs",
+    "prepare:offline": "node scripts/vendor.mjs && node scripts/build-precache.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^3.11.174",
+    "three": "^0.160.0"
+  }
+}
