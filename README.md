@@ -228,4 +228,4 @@ A language is only listed as supported once it has passed real execution tests: 
 
 ## License
 
-*No license has been chosen yet.* Add a `LICENSE` file (for example MIT) and update this section before publishing.
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
