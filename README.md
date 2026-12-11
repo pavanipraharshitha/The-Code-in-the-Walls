@@ -6,7 +6,7 @@
 
 Explore a locked-down server room, decode hidden notes by solving Data Structures & Algorithms challenges, unlock combat powers, and outlast rival players who are doing the same.
 
-<img src="docs/images/03-gameplay.png" alt="Gameplay: first-person view of the server-room arena with health bar, scoreboard, mission objective and level badge" width="860">
+<img src="03-gameplay.png" alt="Gameplay: first-person view of the server-room arena with health bar, scoreboard, mission objective and level badge" width="860">
 
 </div>
 
@@ -40,11 +40,11 @@ You are dropped into a 3D arena with computer-controlled rivals. Everyone is una
 
 | Choose your DSA skill path | Pick a difficulty |
 | :---: | :---: |
-| <img src="docs/images/01-topic-select.png" alt="Start menu with seven DSA topics and an offline-ready status line" width="420"> | <img src="docs/images/02-difficulty-select.png" alt="Difficulty selection step after choosing a topic" width="420"> |
+| <img src="01-topic-select.png" alt="Start menu with seven DSA topics and an offline-ready status line" width="420"> | <img src="02-difficulty-select.png" alt="Difficulty selection step after choosing a topic" width="420"> |
 
 | Solve challenges in the in-game terminal | Clear, honest error messages |
 | :---: | :---: |
-| <img src="docs/images/04-code-editor-success.png" alt="Code editor with line numbers showing a correct JavaScript solution and a success message" width="420"> | <img src="docs/images/05-syntax-error.png" alt="Code editor showing a JavaScript syntax error and the message that nothing was executed" width="420"> |
+| <img src="04-code-editor-success.png" alt="Code editor with line numbers showing a correct JavaScript solution and a success message" width="420"> | <img src="05-syntax-error.png" alt="Code editor showing a JavaScript syntax error and the message that nothing was executed" width="420"> |
 
 ## Features
 
